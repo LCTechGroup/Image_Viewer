@@ -1,4 +1,4 @@
-# 复制最新 HTML 进 assets 并打 debug APK
+﻿# 复制最新 HTML 进 assets 并打 debug APK
 # 用法：在 android-app 目录下执行  powershell -ExecutionPolicy Bypass -File .\build-apk.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -7,6 +7,9 @@ $assets = Join-Path $root 'app\src\main\assets'
 New-Item -ItemType Directory -Force -Path $assets | Out-Null
 Copy-Item $src (Join-Path $assets 'index.html') -Force
 Write-Host '已同步 index.html'
+
+# Markdown 外置库直接维护在 app/src/main/assets/md/（页面按 assets/md/… 相对路径加载），
+# 构建时不再从仓库根目录复制一份
 
 # PowerShell 5.1 在 Stop 策略下会把原生命令的 stderr（Gradle 的 SDK 警告即走 stderr）误判为终止错误，
 # 调用 Gradle 期间放宽为 Continue，只以退出码判定成败
